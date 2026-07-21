@@ -34,20 +34,24 @@ public class SalonServiceImpl implements SalonService {
 
     @Override
     public Salon updateSalon(Long id, SalonDTO salon, UserDTO user) throws Exception {
-        Salon existingSalon = salonRepository.findById(id)
-                .orElse(null);
-        if (existingSalon != null && salon.getOwnerId().equals(user.getId())) {
-            existingSalon.setName(salon.getName());
-            existingSalon.setAddress(salon.getAddress());
-            existingSalon.setCity(salon.getCity());
-            existingSalon.setPhoneNumber(salon.getPhoneNumber());
-            existingSalon.setEmail(salon.getEmail());
-            existingSalon.setImages(salon.getImages());
-            existingSalon.setOpenTime(salon.getOpenTime());
-            existingSalon.setCloseTime(salon.getCloseTime());
-            return salonRepository.save(existingSalon);
+        Salon existingSalon = salonRepository.findById(id).orElse(null);
+        if (existingSalon == null) {
+            throw new Exception("Salon not exist");
         }
-        throw new Exception("Salon not exist");
+        if (existingSalon.getOwnerId() == null || !existingSalon.getOwnerId().equals(user.getId())) {
+            throw new Exception("You are not authorized");
+        }
+
+        existingSalon.setName(salon.getName());
+        existingSalon.setAddress(salon.getAddress());
+        existingSalon.setCity(salon.getCity());
+        existingSalon.setPhoneNumber(salon.getPhoneNumber());
+        existingSalon.setEmail(salon.getEmail());
+        existingSalon.setImages(salon.getImages());
+        existingSalon.setOpenTime(salon.getOpenTime());
+        existingSalon.setCloseTime(salon.getCloseTime());
+
+        return salonRepository.save(existingSalon);
     }
 
     @Override
