@@ -1,0 +1,34 @@
+package com.example.SallonBookingApp.payload.dto;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+import java.time.LocalTime;
+import java.util.List;
+
+@Data
+public class SalonDTO {
+
+
+    private long id;
+
+    private String name;
+
+    private List<String> images;
+
+    private String address;
+
+    private String phoneNumber;
+
+    private String email;
+
+    private  String city;
+
+    
+
+    private LocalTime openTime;
+
+    private LocalTime closeTime;
+
+    private Long ownerId;
+}
