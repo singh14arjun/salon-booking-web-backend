@@ -31,7 +31,7 @@ public class SalonController {
 
     @PatchMapping("/{salonId}")
     public ResponseEntity<SalonDTO> updateSalon(
-            @PathVariable long salonId,
+            @PathVariable Long salonId,
             @RequestBody SalonDTO salonDTO) throws Exception {
         UserDTO userDTO = new UserDTO();
         userDTO.setId(1L);

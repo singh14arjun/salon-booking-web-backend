@@ -15,7 +15,7 @@ public class Salon {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private long id;
+    private Long id;
 
     @Column(nullable = false)
     private String name;
@@ -32,7 +32,7 @@ public class Salon {
     @Column(nullable = false)
     private String email;
 
-    private  String city;
+    private String city;
 
     @Column(nullable = false)
     private LocalTime openTime;

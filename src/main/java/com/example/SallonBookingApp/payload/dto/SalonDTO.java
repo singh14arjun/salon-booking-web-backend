@@ -9,8 +9,7 @@ import java.util.List;
 @Data
 public class SalonDTO {
 
-
-    private long id;
+    private Long id;
 
     private String name;
 
@@ -22,9 +21,7 @@ public class SalonDTO {
 
     private String email;
 
-    private  String city;
-
-    
+    private String city;
 
     private LocalTime openTime;
 
